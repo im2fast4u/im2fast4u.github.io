@@ -17,7 +17,7 @@ author_profile: false
 
 <div class="project-card">
 <h2>💻 Nexus</h2>
-<p>Nexus is a cross-platform productivity app designed to help people organize tasks, ideas, projects, and information in one place. I am building it as part of a larger ecosystem of tools, with features including AI assistance, games, presentation tools, and other utilities while learning more about app development, interface design, and software architecture.</p>
+<p>Nexus is a cross-platform productivity app designed to organize tasks, ideas, projects, and information in one place. I am building it while exploring app development, interface design, AI features, and the architecture behind modern software.</p>
 <a class="project-button" href="https://align-nexus.base44.app" target="_blank" rel="noopener noreferrer">Explore Nexus →</a>
 </div>
 
