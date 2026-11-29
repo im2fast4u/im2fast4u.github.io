@@ -1,4 +1,3 @@
-<!--
 ---
 layout: single
 title: "Projects"
@@ -6,6 +5,7 @@ permalink: /projects/
 author_profile: false
 ---
 
+<!--
 <p class="section-intro">These are some of the projects, presentations, and experiments I've created while exploring physics, mathematics, and computer science.</p>
 
 <div class="project-grid">
@@ -22,12 +22,6 @@ author_profile: false
 </div>
 </div>
 -->
----
-layout: single
-title: "Projects"
-permalink: /projects/
-author_profile: false
----
 
 <p class="section-intro">These are some of the projects, presentations, and experiments I've created while exploring physics, mathematics, computer science, and software development.</p>
 
