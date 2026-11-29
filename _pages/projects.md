@@ -16,7 +16,7 @@ author_profile: false
 </div>
 
 <div class="project-card">
-<h2>💻 Nexus</h2>
+<h2>💻 Align Nexus</h2>
 <p>Nexus is a cross-platform productivity app designed to help people organize tasks, ideas, projects, and information in one place. I am building it while exploring app development, interface design, AI features, presentation tools, games, and the software architecture behind a larger connected ecosystem.</p>
 <a class="project-button" href="https://align-nexus.base44.app" target="_blank" rel="noopener noreferrer">Explore Nexus →</a>
 </div>
