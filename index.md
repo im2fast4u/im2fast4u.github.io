@@ -57,14 +57,47 @@ About Me
 
 ---
 
-## Currently Learning
+<h2>Currently Learning</h2>
 
-<div class="learning-box">
+<p class="section-intro">
+A few of the topics I'm focused on right now.
+</p>
 
-**⚛️ Physics:** Quantum Mechanics  
-**∫ Mathematics:** Calculus  
-**💻 Computer Science:** Algorithms  
-**📚 Reading:** *Infinite Powers*
+<div class="learning-grid">
+
+<div class="learning-card">
+<div class="learning-icon">⚛️</div>
+<div>
+<h3>Physics</h3>
+<p>Quantum Mechanics</p>
+</div>
+</div>
+
+<div class="learning-card">
+<div class="learning-icon">∫</div>
+<div>
+<h3>Mathematics</h3>
+<p>Calculus</p>
+</div>
+</div>
+
+<div class="learning-card">
+<div class="learning-icon">💻</div>
+<div>
+<h3>Computer Science</h3>
+<p>AI Algorithms & Projects</p>
+</div>
+</div>
+
+<div class="learning-card">
+<div class="learning-icon">📚</div>
+<div>
+<h3>Reading</h3>
+<p><em>Homo Sapiens</em></p>
+</div>
+</div>
+
+</div>
 
 </div>
 
