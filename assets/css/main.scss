@@ -5,21 +5,12 @@ search: false
 
 @charset "utf-8";
 
-/*
-   Minimal Mistakes theme
-   Keep these imports at the top.
-*/
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
 @import "minimal-mistakes";
 
 
 /* =========================================================
-   PREMMEHTA.COM CUSTOM STYLES
-   ========================================================= */
-
-
-/* =========================================================
-   GENERAL SITE IMPROVEMENTS
+   GENERAL
    ========================================================= */
 
 .page__content {
@@ -39,17 +30,8 @@ search: false
 }
 
 
-/* Make the main content slightly wider */
-
-.page {
-  @media (min-width: 1024px) {
-    width: calc(100% - 200px);
-  }
-}
-
-
 /* =========================================================
-   HEADER / NAVIGATION
+   NAVIGATION
    ========================================================= */
 
 .masthead {
@@ -62,10 +44,6 @@ search: false
 
 .greedy-nav a {
   font-weight: 600;
-}
-
-.greedy-nav .visible-links a::before {
-  height: 2px;
 }
 
 
@@ -114,6 +92,7 @@ search: false
   border-radius: 8px;
   font-weight: 700;
   text-decoration: none !important;
+
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,
@@ -129,7 +108,6 @@ search: false
 .hero-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(65, 105, 225, 0.25);
-  color: #ffffff !important;
 }
 
 .hero-secondary {
@@ -145,8 +123,7 @@ search: false
 
 
 /* =========================================================
-   TOPIC GRID
-   Physics / Math / CS / Projects cards
+   THINGS I'M EXPLORING
    ========================================================= */
 
 .topic-grid {
@@ -161,9 +138,9 @@ search: false
   padding: 30px;
   border: 1px solid rgba(127, 127, 127, 0.25);
   border-radius: 14px;
+
   text-decoration: none !important;
   color: inherit !important;
-  background: rgba(255, 255, 255, 0.02);
 
   transition:
     transform 0.2s ease,
@@ -198,24 +175,76 @@ search: false
 
 
 /* =========================================================
-   CURRENTLY LEARNING BOX
+   SECTION INTRO
    ========================================================= */
 
-.learning-box {
-  margin: 30px 0 50px;
-  padding: 25px 30px;
-
-  border-left: 5px solid #4169e1;
-  border-radius: 8px;
-
-  background: rgba(65, 105, 225, 0.07);
-
-  line-height: 2;
+.section-intro {
+  max-width: 750px;
+  margin-bottom: 28px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  opacity: 0.82;
 }
 
 
 /* =========================================================
-   PROJECTS
+   CURRENTLY LEARNING
+   ========================================================= */
+
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 28px 0 55px;
+}
+
+.learning-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 20px;
+
+  border: 1px solid rgba(127, 127, 127, 0.22);
+  border-radius: 12px;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.learning-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07);
+  border-color: rgba(65, 105, 225, 0.45);
+}
+
+.learning-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.learning-info {
+  min-width: 0;
+}
+
+.learning-card h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.learning-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  opacity: 0.78;
+}
+
+
+/* =========================================================
+   PROJECTS PAGE
    ========================================================= */
 
 .project-grid {
@@ -226,6 +255,9 @@ search: false
 }
 
 .project-card {
+  display: flex;
+  flex-direction: column;
+
   padding: 30px;
 
   border: 1px solid rgba(127, 127, 127, 0.25);
@@ -252,13 +284,15 @@ search: false
   line-height: 1.65;
 }
 
-.project-button {
-  margin: 12px 0 0;
-  padding: 10px 18px;
+.project-card .project-button {
+  margin-top: auto;
+  align-self: flex-start;
+}
 
+.project-button {
+  margin-left: 0;
   background: #4169e1;
   color: #ffffff !important;
-
   border: 2px solid #4169e1;
 }
 
@@ -270,7 +304,6 @@ search: false
 
 /* =========================================================
    ARTICLE CARDS
-   You can use these on Physics, Math, etc.
    ========================================================= */
 
 .article-grid {
@@ -314,43 +347,29 @@ search: false
 
 
 /* =========================================================
-   SECTION INTRO
+   COMING SOON
    ========================================================= */
 
-.section-intro {
-  max-width: 750px;
-  margin-bottom: 40px;
-  font-size: 1.08rem;
-  line-height: 1.75;
-  opacity: 0.85;
+.coming-soon {
+  display: inline-block;
+  padding: 4px 10px;
+
+  font-size: 0.72rem;
+  font-weight: 700;
+
+  border-radius: 20px;
+
+  background: rgba(65, 105, 225, 0.1);
+  color: #4169e1;
 }
 
 
 /* =========================================================
-   FEATURED PROJECT / FEATURED ARTICLE
+   IMAGES
    ========================================================= */
 
-.featured-card {
-  margin: 35px 0 55px;
-  padding: 35px;
-
-  border-radius: 16px;
-  border: 1px solid rgba(65, 105, 225, 0.3);
-
-  background:
-    linear-gradient(
-      135deg,
-      rgba(65, 105, 225, 0.08),
-      rgba(65, 105, 225, 0.02)
-    );
-}
-
-.featured-card h2 {
-  margin-top: 0;
-}
-
-.featured-card p {
-  max-width: 750px;
+.page__content img {
+  border-radius: 8px;
 }
 
 
@@ -370,94 +389,6 @@ search: false
 
 
 /* =========================================================
-   CODE
-   ========================================================= */
-
-.page__content code {
-  border-radius: 4px;
-}
-
-.page__content pre {
-  border-radius: 10px;
-}
-
-
-/* =========================================================
-   TABLES
-   ========================================================= */
-
-.page__content table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 25px 0;
-}
-
-.page__content th {
-  font-weight: 700;
-}
-
-
-/* =========================================================
-   IMAGES
-   ========================================================= */
-
-.page__content img {
-  border-radius: 8px;
-}
-
-.article-image {
-  display: block;
-  width: 100%;
-  max-width: 800px;
-
-  margin: 30px auto;
-
-  border-radius: 12px;
-}
-
-
-/* =========================================================
-   "COMING SOON" LABEL
-   ========================================================= */
-
-.coming-soon {
-  display: inline-block;
-
-  padding: 3px 9px;
-  margin-left: 6px;
-
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-
-  border-radius: 20px;
-
-  background: rgba(65, 105, 225, 0.1);
-  color: #4169e1;
-}
-
-
-/* =========================================================
-   FOOTER
-   ========================================================= */
-
-.page__footer {
-  margin-top: 4em;
-}
-
-
-/* =========================================================
-   DARK SKIN COMPATIBILITY
-   ========================================================= */
-
-[data-theme="dark"] .topic-card,
-[data-theme="dark"] .project-card,
-[data-theme="dark"] .article-card {
-  background: rgba(255, 255, 255, 0.03);
-}
-
-
-/* =========================================================
    TABLET
    ========================================================= */
 
@@ -469,6 +400,10 @@ search: false
 
   .hero-subtitle {
     font-size: 1.15rem;
+  }
+
+  .learning-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
 }
@@ -503,20 +438,11 @@ search: false
     padding: 22px;
   }
 
-  .learning-box {
-    padding: 20px;
-  }
-
-  .featured-card {
-    padding: 25px;
-  }
-
   .hero-primary,
   .hero-secondary {
     display: block;
     width: 100%;
     max-width: 280px;
-
     margin: 10px auto;
   }
 
@@ -525,6 +451,19 @@ search: false
 
 /* =========================================================
    SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 550px) {
+
+  .learning-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
    ========================================================= */
 
 @media (max-width: 420px) {
@@ -537,65 +476,4 @@ search: false
     font-size: 1.3rem;
   }
 
-}
-
-/* =========================================================
-   CURRENTLY LEARNING GRID
-   ========================================================= */
-
-.learning-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-  margin: 28px 0 55px;
-}
-
-.learning-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-
-  padding: 20px;
-
-  border: 1px solid rgba(127, 127, 127, 0.22);
-  border-radius: 12px;
-
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.learning-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07);
-  border-color: rgba(65, 105, 225, 0.45);
-}
-
-.learning-icon {
-  font-size: 1.8rem;
-  flex-shrink: 0;
-}
-
-.learning-card h3 {
-  margin: 0 0 4px;
-  font-size: 1rem;
-}
-
-.learning-card p {
-  margin: 0;
-  font-size: 0.9rem;
-  opacity: 0.78;
-}
-
-@media (max-width: 900px) {
-  .learning-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 550px) {
-  .learning-grid {
-    grid-template-columns: 1fr;
-  }
 }
