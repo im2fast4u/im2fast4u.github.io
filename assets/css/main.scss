@@ -538,3 +538,64 @@ search: false
   }
 
 }
+
+/* =========================================================
+   CURRENTLY LEARNING GRID
+   ========================================================= */
+
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 28px 0 55px;
+}
+
+.learning-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 20px;
+
+  border: 1px solid rgba(127, 127, 127, 0.22);
+  border-radius: 12px;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.learning-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07);
+  border-color: rgba(65, 105, 225, 0.45);
+}
+
+.learning-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+.learning-card h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.learning-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.78;
+}
+
+@media (max-width: 900px) {
+  .learning-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .learning-grid {
+    grid-template-columns: 1fr;
+  }
+}
