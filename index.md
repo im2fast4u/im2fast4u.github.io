@@ -1,10 +1,11 @@
 ---
 layout: splash
+permalink: /
+title: ""
 author_profile: false
 ---
 
 <div class="prem-hero">
-
 <h1>Hi, I'm Prem.</h1>
 
 <p class="hero-subtitle">
@@ -12,20 +13,12 @@ I'm a student exploring physics, mathematics, computer science, and the ideas th
 </p>
 
 <div class="hero-buttons">
-
-<a href="/projects/" class="hero-primary">
-Explore My Work
-</a>
-
-<a href="/about/" class="hero-secondary">
-About Me
-</a>
-
+<a href="/projects/" class="hero-primary">Explore My Work</a>
+<a href="/about/" class="hero-secondary">About Me</a>
+</div>
 </div>
 
-</div>
-
-## Things I'm Exploring
+<h2>Things I'm Exploring</h2>
 
 <div class="topic-grid">
 
@@ -55,7 +48,7 @@ About Me
 
 </div>
 
----
+<hr>
 
 <h2>Currently Learning</h2>
 
@@ -67,7 +60,7 @@ A few of the topics I'm focused on right now.
 
 <div class="learning-card">
 <div class="learning-icon">⚛️</div>
-<div>
+<div class="learning-info">
 <h3>Physics</h3>
 <p>Quantum Mechanics</p>
 </div>
@@ -75,7 +68,7 @@ A few of the topics I'm focused on right now.
 
 <div class="learning-card">
 <div class="learning-icon">∫</div>
-<div>
+<div class="learning-info">
 <h3>Mathematics</h3>
 <p>Calculus</p>
 </div>
@@ -83,15 +76,15 @@ A few of the topics I'm focused on right now.
 
 <div class="learning-card">
 <div class="learning-icon">💻</div>
-<div>
+<div class="learning-info">
 <h3>Computer Science</h3>
-<p>AI Algorithms & Projects</p>
+<p>AI Algorithms &amp; Projects</p>
 </div>
 </div>
 
 <div class="learning-card">
 <div class="learning-icon">📚</div>
-<div>
+<div class="learning-info">
 <h3>Reading</h3>
 <p><em>Homo Sapiens</em></p>
 </div>
@@ -99,14 +92,14 @@ A few of the topics I'm focused on right now.
 
 </div>
 
-</div>
+<hr>
 
----
+<h2>Why I Built This Site</h2>
 
-## Why I Built This Site
+<p>
+I like learning how things work. From understanding the laws of physics to exploring mathematics and building software, I use this website to document what I'm learning, share my projects, and explain interesting ideas in my own words.
+</p>
 
-I like learning how things work.
-
-From understanding why objects orbit planets to discovering how calculus describes change, I use this website to explore interesting ideas and explain them in my own words.
-
-[Learn more about me →](/about/)
+<p>
+<a href="/about/">Learn more about me →</a>
+</p>
