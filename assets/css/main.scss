@@ -477,3 +477,100 @@ search: false
   }
 
 }
+
+/* =========================================================
+   PHYSICS PAGE
+   ========================================================= */
+
+.physics-section {
+  margin: 0 0 58px;
+}
+
+.physics-section h2 {
+  margin-bottom: 8px;
+}
+
+.physics-section-description {
+  max-width: 760px;
+  margin: 0 0 24px;
+  font-size: 1rem;
+  line-height: 1.65;
+  opacity: 0.78;
+}
+
+.physics-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.physics-card {
+  display: flex;
+  flex-direction: column;
+
+  padding: 24px;
+
+  border: 1px solid rgba(127, 127, 127, 0.23);
+  border-radius: 12px;
+
+  color: inherit !important;
+  text-decoration: none !important;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.physics-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(65, 105, 225, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+}
+
+.physics-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.physics-card p {
+  margin: 0 0 18px;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  opacity: 0.78;
+}
+
+.physics-card span {
+  margin-top: auto;
+
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #4169e1;
+}
+
+
+/* Tablet */
+
+@media (max-width: 800px) {
+
+  .physics-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 550px) {
+
+  .physics-card {
+    padding: 20px;
+  }
+
+  .physics-section {
+    margin-bottom: 45px;
+  }
+
+}
