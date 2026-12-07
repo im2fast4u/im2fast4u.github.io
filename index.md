@@ -86,7 +86,7 @@ A few of the topics I'm focused on right now.
 <div class="learning-icon">📚</div>
 <div class="learning-info">
 <h3>Reading</h3>
-<p><em>Homo Sapiens</em></p>
+<p><em>Sapiens: A Brief History of Humankind</em></p>
 </div>
 </div>
 
