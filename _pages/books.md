@@ -3,6 +3,7 @@ permalink: /books/
 title: "Books"
 ---
 
+<!-- 
 ## Infinite Powers
 Infinite Powers, written by Steven Strogatz, captures the fundamental language of calculus and how it revolutionized infinity from Archimedes's Method to spaceflight. Strogatz shows how differential and integral calculus changed the world we live in today, and how it got us the global positioning system (GPS) and cell phones. Without calculus we wouldn't have had artificial intelligence or modern-day computers. This book reveals how calculus is the language of the universe and how it has advanced mathematics and our current understanding of the universe. 
 
@@ -12,7 +13,10 @@ Richard Feynman presents everything about physics in his famous *Lectures on Phy
 ## Six Not-So-Easy Pieces
 Content for this Book Coming Soon!
 
-<!-- ## Harry Potter Series
+## Sapiens: A Brief History of Humankind
+Content for this Book Coming Soon!
+
+## Harry Potter Series
 J.K. Rowling presents wonderful stories of magic in the book series *Harry Potter*.
 
 ### The Sorcerer's Stone
