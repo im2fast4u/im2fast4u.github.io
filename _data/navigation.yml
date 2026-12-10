@@ -1,24 +1,24 @@
 main:
-#  - title: "Shop"
-#    url: /shop/
+  - title: "Home"
+    url: /
 
   - title: "Physics"
     url: /physics/
-    
+
   - title: "Math"
-    url: /math/ 
-    
+    url: /math/
+
   - title: "Computer Science"
     url: /computer-science/
 
   - title: "Projects"
     url: /projects/
-    
+
   - title: "Books"
     url: /books/
 
-  - title: "About"
-    url: /about/
-
   - title: "Timeline"
     url: /timeline/
+
+  - title: "About"
+    url: /about/
