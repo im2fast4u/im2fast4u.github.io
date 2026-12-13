@@ -159,22 +159,19 @@ document.addEventListener("DOMContentLoaded", function () {
 <link rel="apple-touch-icon" href="{{ '/assets/images/favicon.png' | relative_url }}">
 
 <!-- =======================================================
-     LIGHT / DARK THEME
+     SITE-WIDE LIGHT / DARK THEME
      ======================================================= -->
 
-<!-- Set the theme immediately so the page does not flash -->
 <script>
 (function () {
   const savedTheme = localStorage.getItem("prem-theme");
 
-  if (savedTheme === "light" || savedTheme === "dark") {
-    document.documentElement.setAttribute("data-site-theme", savedTheme);
-  } else {
-    document.documentElement.setAttribute("data-site-theme", "dark");
-  }
+  document.documentElement.setAttribute(
+    "data-site-theme",
+    savedTheme === "light" ? "light" : "dark"
+  );
 })();
 </script>
-
 
 <style>
 
@@ -192,11 +189,12 @@ document.addEventListener("DOMContentLoaded", function () {
   padding: 0;
 
   border: 0;
+  border-radius: 50%;
+
   background: transparent;
   color: inherit;
 
   cursor: pointer;
-  border-radius: 50%;
 
   transition:
     background 0.2s ease,
@@ -204,7 +202,7 @@ document.addEventListener("DOMContentLoaded", function () {
 }
 
 .theme__toggle:hover {
-  background: rgba(127, 127, 127, 0.12);
+  background: rgba(127, 127, 127, 0.13);
   transform: translateY(-1px);
 }
 
@@ -216,49 +214,109 @@ document.addEventListener("DOMContentLoaded", function () {
 .theme__toggle svg {
   width: 20px;
   height: 20px;
-  display: block;
 }
 
 
 /* =========================================================
-   LIGHT THEME
+   LIGHT MODE — WHOLE WEBSITE
    ========================================================= */
 
-html[data-site-theme="light"],
+html[data-site-theme="light"] {
+  background: #ffffff !important;
+  color: #292929 !important;
+}
+
 html[data-site-theme="light"] body {
   background: #ffffff !important;
-  color: #2b2b2b !important;
+  color: #292929 !important;
 }
 
 
-/* Main page */
+/* Main Minimal Mistakes containers */
 
+html[data-site-theme="light"] #main,
+html[data-site-theme="light"] .initial-content,
 html[data-site-theme="light"] .page,
+html[data-site-theme="light"] .page__inner-wrap,
 html[data-site-theme="light"] .page__content,
 html[data-site-theme="light"] .archive,
-html[data-site-theme="light"] .initial-content {
+html[data-site-theme="light"] .archive__item,
+html[data-site-theme="light"] .splash,
+html[data-site-theme="light"] .layout--single,
+html[data-site-theme="light"] .layout--splash,
+html[data-site-theme="light"] .layout--archive,
+html[data-site-theme="light"] .sidebar {
   background: #ffffff !important;
-  color: #2b2b2b !important;
+  color: #292929 !important;
 }
 
 
-/* Headings */
+/* =========================================================
+   HEADINGS — INCLUDING POST TITLES
+   ========================================================= */
 
 html[data-site-theme="light"] h1,
 html[data-site-theme="light"] h2,
 html[data-site-theme="light"] h3,
 html[data-site-theme="light"] h4,
 html[data-site-theme="light"] h5,
-html[data-site-theme="light"] h6 {
-  color: #242424 !important;
+html[data-site-theme="light"] h6,
+
+html[data-site-theme="light"] .page__title,
+html[data-site-theme="light"] .page__title a,
+
+html[data-site-theme="light"] .archive__item-title,
+html[data-site-theme="light"] .archive__item-title a,
+
+html[data-site-theme="light"] .site-title,
+html[data-site-theme="light"] .site-title a {
+  color: #222222 !important;
 }
 
 
-/* Normal text */
+/* Post metadata */
+
+html[data-site-theme="light"] .page__meta,
+html[data-site-theme="light"] .page__date,
+html[data-site-theme="light"] .page__taxonomy,
+html[data-site-theme="light"] .archive__item-excerpt {
+  color: #666666 !important;
+}
+
+
+/* =========================================================
+   NORMAL TEXT
+   ========================================================= */
 
 html[data-site-theme="light"] p,
-html[data-site-theme="light"] li {
+html[data-site-theme="light"] li,
+html[data-site-theme="light"] dt,
+html[data-site-theme="light"] dd,
+html[data-site-theme="light"] figcaption {
   color: #333333;
+}
+
+
+/* =========================================================
+   LINKS
+   ========================================================= */
+
+html[data-site-theme="light"] a {
+  color: #4169e1;
+}
+
+html[data-site-theme="light"] a:hover {
+  color: #294db3;
+}
+
+
+/* Do not recolor card text blue */
+
+html[data-site-theme="light"] .topic-card,
+html[data-site-theme="light"] .project-card,
+html[data-site-theme="light"] .physics-card,
+html[data-site-theme="light"] .article-card {
+  color: #292929 !important;
 }
 
 
@@ -270,11 +328,11 @@ html[data-site-theme="light"] .masthead,
 html[data-site-theme="light"] .masthead__inner-wrap,
 html[data-site-theme="light"] .greedy-nav {
   background: #ffffff !important;
-  color: #2b2b2b !important;
+  color: #292929 !important;
 }
 
 html[data-site-theme="light"] .greedy-nav a {
-  color: #2b2b2b !important;
+  color: #292929 !important;
 }
 
 html[data-site-theme="light"] .greedy-nav a:hover {
@@ -284,33 +342,29 @@ html[data-site-theme="light"] .greedy-nav a:hover {
 html[data-site-theme="light"] .search__toggle,
 html[data-site-theme="light"] .greedy-nav__toggle,
 html[data-site-theme="light"] .theme__toggle {
-  color: #2b2b2b !important;
+  color: #292929 !important;
 }
 
 
-/* Hamburger dropdown */
+/* Dropdown navigation */
 
 html[data-site-theme="light"] .greedy-nav .hidden-links {
   background: #ffffff !important;
-  border-color: rgba(0, 0, 0, 0.12) !important;
+  border-color: #dddddd !important;
 }
 
 html[data-site-theme="light"] .greedy-nav .hidden-links a {
-  color: #2b2b2b !important;
+  background: #ffffff !important;
+  color: #292929 !important;
+}
+
+html[data-site-theme="light"] .greedy-nav .hidden-links a:hover {
+  background: #f4f5f7 !important;
 }
 
 
 /* =========================================================
-   LINKS
-   ========================================================= */
-
-html[data-site-theme="light"] .page__content a:not(.topic-card):not(.project-card):not(.physics-card):not(.article-card):not(.hero-primary):not(.hero-secondary):not(.project-button) {
-  color: #4169e1;
-}
-
-
-/* =========================================================
-   YOUR CUSTOM CARDS
+   YOUR CARDS
    ========================================================= */
 
 html[data-site-theme="light"] .topic-card,
@@ -321,37 +375,71 @@ html[data-site-theme="light"] .article-card,
 html[data-site-theme="light"] .timeline-card,
 html[data-site-theme="light"] .featured-card {
   background: #ffffff !important;
-  color: #2b2b2b !important;
+  color: #292929 !important;
 
   border-color: rgba(0, 0, 0, 0.14) !important;
 }
 
-html[data-site-theme="light"] .topic-card:hover,
-html[data-site-theme="light"] .learning-card:hover,
-html[data-site-theme="light"] .project-card:hover,
-html[data-site-theme="light"] .physics-card:hover,
-html[data-site-theme="light"] .article-card:hover,
-html[data-site-theme="light"] .timeline-card:hover {
-  border-color: rgba(65, 105, 225, 0.45) !important;
-
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.08) !important;
+html[data-site-theme="light"] .topic-card h2,
+html[data-site-theme="light"] .learning-card h3,
+html[data-site-theme="light"] .project-card h2,
+html[data-site-theme="light"] .physics-card h3,
+html[data-site-theme="light"] .article-card h3,
+html[data-site-theme="light"] .timeline-card h2 {
+  color: #222222 !important;
 }
 
 
 /* =========================================================
-   SEARCH
+   SEARCH OVERLAY
    ========================================================= */
 
-html[data-site-theme="light"] .search-content {
+html[data-site-theme="light"] .search-content,
+html[data-site-theme="light"] .search-content__inner-wrap {
   background: #ffffff !important;
-  color: #2b2b2b !important;
+  color: #292929 !important;
 }
 
 html[data-site-theme="light"] .search-content input {
   background: #ffffff !important;
-  color: #2b2b2b !important;
+  color: #292929 !important;
+
   border-color: #cccccc !important;
+}
+
+html[data-site-theme="light"] .search-content .search-input {
+  color: #292929 !important;
+}
+
+
+/* =========================================================
+   TABLE OF CONTENTS
+   ========================================================= */
+
+html[data-site-theme="light"] .toc,
+html[data-site-theme="light"] .toc__menu {
+  background: #ffffff !important;
+  color: #292929 !important;
+}
+
+html[data-site-theme="light"] .toc a {
+  color: #444444 !important;
+}
+
+html[data-site-theme="light"] .toc a:hover {
+  color: #4169e1 !important;
+}
+
+
+/* =========================================================
+   AUTHOR / SIDEBAR
+   ========================================================= */
+
+html[data-site-theme="light"] .author__name,
+html[data-site-theme="light"] .author__bio,
+html[data-site-theme="light"] .author__urls-wrapper,
+html[data-site-theme="light"] .author__urls a {
+  color: #333333 !important;
 }
 
 
@@ -364,7 +452,9 @@ html[data-site-theme="light"] code {
   color: #222222 !important;
 }
 
-html[data-site-theme="light"] pre {
+html[data-site-theme="light"] pre,
+html[data-site-theme="light"] div.highlighter-rouge,
+html[data-site-theme="light"] figure.highlight {
   background: #f4f5f7 !important;
   color: #222222 !important;
 }
@@ -376,6 +466,7 @@ html[data-site-theme="light"] pre {
 
 html[data-site-theme="light"] blockquote {
   color: #555555 !important;
+  background: transparent !important;
 }
 
 
@@ -386,8 +477,22 @@ html[data-site-theme="light"] blockquote {
 html[data-site-theme="light"] table,
 html[data-site-theme="light"] th,
 html[data-site-theme="light"] td {
-  color: #2b2b2b !important;
+  color: #292929 !important;
   border-color: #dddddd !important;
+}
+
+html[data-site-theme="light"] th {
+  background: #f5f5f5 !important;
+}
+
+
+/* =========================================================
+   PAGINATION / BUTTONS
+   ========================================================= */
+
+html[data-site-theme="light"] .pagination,
+html[data-site-theme="light"] .pagination--pager {
+  color: #333333 !important;
 }
 
 
@@ -396,21 +501,34 @@ html[data-site-theme="light"] td {
    ========================================================= */
 
 html[data-site-theme="light"] .page__footer {
-  background: #f5f5f5 !important;
+  background: #f4f5f6 !important;
   color: #444444 !important;
 }
 
-html[data-site-theme="light"] .page__footer a {
-  color: #4169e1 !important;
+html[data-site-theme="light"] .page__footer p,
+html[data-site-theme="light"] .page__footer li {
+  color: #444444 !important;
 }
 
 
 /* =========================================================
-   HORIZONTAL LINES
+   LINES
    ========================================================= */
 
 html[data-site-theme="light"] hr {
   border-color: rgba(0, 0, 0, 0.14) !important;
+}
+
+
+/* =========================================================
+   DARK MODE — ENSURE POST TITLE STAYS VISIBLE
+   ========================================================= */
+
+html[data-site-theme="dark"] .page__title,
+html[data-site-theme="dark"] .page__title a,
+html[data-site-theme="dark"] .archive__item-title,
+html[data-site-theme="dark"] .archive__item-title a {
+  color: inherit !important;
 }
 
 </style>
@@ -423,43 +541,37 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (!searchButton) return;
 
-  /* Prevent duplicate buttons */
   if (document.querySelector(".theme__toggle")) return;
 
 
-  const themeButton = document.createElement("button");
+  const button = document.createElement("button");
 
-  themeButton.type = "button";
-  themeButton.className = "theme__toggle";
+  button.type = "button";
+  button.className = "theme__toggle";
 
-
-  /* Clean SVG icons — no emoji */
 
   const moonIcon = `
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true">
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
       <path d="M21 12.79A9 9 0 1 1 11.21 3
-               7 7 0 0 0 21 12.79z">
-      </path>
+               7 7 0 0 0 21 12.79z"></path>
     </svg>
   `;
 
 
   const sunIcon = `
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true">
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
 
       <circle cx="12" cy="12" r="4"></circle>
 
@@ -488,81 +600,61 @@ document.addEventListener("DOMContentLoaded", function () {
   `;
 
 
-  function getTheme() {
+  function currentTheme() {
     return document.documentElement.getAttribute("data-site-theme") || "dark";
   }
 
 
-  function updateThemeButton() {
+  function updateButton() {
 
-    const theme = getTheme();
-
-    /*
-       You requested:
-       Dark theme  = moon
-       Light theme = sun
-    */
+    const theme = currentTheme();
 
     if (theme === "light") {
-
-      themeButton.innerHTML = sunIcon;
-
-      themeButton.setAttribute(
+      button.innerHTML = sunIcon;
+      button.title = "Light theme";
+      button.setAttribute(
         "aria-label",
         "Light theme. Switch to dark theme."
       );
-
-      themeButton.title = "Light theme";
-
     } else {
-
-      themeButton.innerHTML = moonIcon;
-
-      themeButton.setAttribute(
+      button.innerHTML = moonIcon;
+      button.title = "Dark theme";
+      button.setAttribute(
         "aria-label",
         "Dark theme. Switch to light theme."
       );
-
-      themeButton.title = "Dark theme";
     }
   }
 
 
-  themeButton.addEventListener("click", function () {
+  button.addEventListener("click", function () {
 
-    const currentTheme = getTheme();
-
-    const newTheme =
-      currentTheme === "dark"
+    const nextTheme =
+      currentTheme() === "dark"
         ? "light"
         : "dark";
 
     document.documentElement.setAttribute(
       "data-site-theme",
-      newTheme
+      nextTheme
     );
 
     localStorage.setItem(
       "prem-theme",
-      newTheme
+      nextTheme
     );
 
-    updateThemeButton();
+    updateButton();
   });
 
 
-  /*
-     Put the theme button immediately
-     BEFORE the search icon.
-  */
-
   searchButton.parentNode.insertBefore(
-    themeButton,
+    button,
     searchButton
   );
 
 
-  updateThemeButton();
+  updateButton();
 
 });
 </script>
