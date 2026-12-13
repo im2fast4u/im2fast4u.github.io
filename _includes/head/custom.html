@@ -157,3 +157,412 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <link rel="icon" type="image/png" href="{{ '/assets/images/favicon.png' | relative_url }}">
 <link rel="apple-touch-icon" href="{{ '/assets/images/favicon.png' | relative_url }}">
+
+<!-- =======================================================
+     LIGHT / DARK THEME
+     ======================================================= -->
+
+<!-- Set the theme immediately so the page does not flash -->
+<script>
+(function () {
+  const savedTheme = localStorage.getItem("prem-theme");
+
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-site-theme", savedTheme);
+  } else {
+    document.documentElement.setAttribute("data-site-theme", "dark");
+  }
+})();
+</script>
+
+
+<style>
+
+/* =========================================================
+   THEME BUTTON
+   ========================================================= */
+
+.theme__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  border: 0;
+  background: transparent;
+  color: inherit;
+
+  cursor: pointer;
+  border-radius: 50%;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.theme__toggle:hover {
+  background: rgba(127, 127, 127, 0.12);
+  transform: translateY(-1px);
+}
+
+.theme__toggle:focus-visible {
+  outline: 2px solid #4169e1;
+  outline-offset: 2px;
+}
+
+.theme__toggle svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+
+/* =========================================================
+   LIGHT THEME
+   ========================================================= */
+
+html[data-site-theme="light"],
+html[data-site-theme="light"] body {
+  background: #ffffff !important;
+  color: #2b2b2b !important;
+}
+
+
+/* Main page */
+
+html[data-site-theme="light"] .page,
+html[data-site-theme="light"] .page__content,
+html[data-site-theme="light"] .archive,
+html[data-site-theme="light"] .initial-content {
+  background: #ffffff !important;
+  color: #2b2b2b !important;
+}
+
+
+/* Headings */
+
+html[data-site-theme="light"] h1,
+html[data-site-theme="light"] h2,
+html[data-site-theme="light"] h3,
+html[data-site-theme="light"] h4,
+html[data-site-theme="light"] h5,
+html[data-site-theme="light"] h6 {
+  color: #242424 !important;
+}
+
+
+/* Normal text */
+
+html[data-site-theme="light"] p,
+html[data-site-theme="light"] li {
+  color: #333333;
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+html[data-site-theme="light"] .masthead,
+html[data-site-theme="light"] .masthead__inner-wrap,
+html[data-site-theme="light"] .greedy-nav {
+  background: #ffffff !important;
+  color: #2b2b2b !important;
+}
+
+html[data-site-theme="light"] .greedy-nav a {
+  color: #2b2b2b !important;
+}
+
+html[data-site-theme="light"] .greedy-nav a:hover {
+  color: #4169e1 !important;
+}
+
+html[data-site-theme="light"] .search__toggle,
+html[data-site-theme="light"] .greedy-nav__toggle,
+html[data-site-theme="light"] .theme__toggle {
+  color: #2b2b2b !important;
+}
+
+
+/* Hamburger dropdown */
+
+html[data-site-theme="light"] .greedy-nav .hidden-links {
+  background: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+html[data-site-theme="light"] .greedy-nav .hidden-links a {
+  color: #2b2b2b !important;
+}
+
+
+/* =========================================================
+   LINKS
+   ========================================================= */
+
+html[data-site-theme="light"] .page__content a:not(.topic-card):not(.project-card):not(.physics-card):not(.article-card):not(.hero-primary):not(.hero-secondary):not(.project-button) {
+  color: #4169e1;
+}
+
+
+/* =========================================================
+   YOUR CUSTOM CARDS
+   ========================================================= */
+
+html[data-site-theme="light"] .topic-card,
+html[data-site-theme="light"] .learning-card,
+html[data-site-theme="light"] .project-card,
+html[data-site-theme="light"] .physics-card,
+html[data-site-theme="light"] .article-card,
+html[data-site-theme="light"] .timeline-card,
+html[data-site-theme="light"] .featured-card {
+  background: #ffffff !important;
+  color: #2b2b2b !important;
+
+  border-color: rgba(0, 0, 0, 0.14) !important;
+}
+
+html[data-site-theme="light"] .topic-card:hover,
+html[data-site-theme="light"] .learning-card:hover,
+html[data-site-theme="light"] .project-card:hover,
+html[data-site-theme="light"] .physics-card:hover,
+html[data-site-theme="light"] .article-card:hover,
+html[data-site-theme="light"] .timeline-card:hover {
+  border-color: rgba(65, 105, 225, 0.45) !important;
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.08) !important;
+}
+
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+
+html[data-site-theme="light"] .search-content {
+  background: #ffffff !important;
+  color: #2b2b2b !important;
+}
+
+html[data-site-theme="light"] .search-content input {
+  background: #ffffff !important;
+  color: #2b2b2b !important;
+  border-color: #cccccc !important;
+}
+
+
+/* =========================================================
+   CODE
+   ========================================================= */
+
+html[data-site-theme="light"] code {
+  background: #f2f3f5 !important;
+  color: #222222 !important;
+}
+
+html[data-site-theme="light"] pre {
+  background: #f4f5f7 !important;
+  color: #222222 !important;
+}
+
+
+/* =========================================================
+   BLOCKQUOTES
+   ========================================================= */
+
+html[data-site-theme="light"] blockquote {
+  color: #555555 !important;
+}
+
+
+/* =========================================================
+   TABLES
+   ========================================================= */
+
+html[data-site-theme="light"] table,
+html[data-site-theme="light"] th,
+html[data-site-theme="light"] td {
+  color: #2b2b2b !important;
+  border-color: #dddddd !important;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+html[data-site-theme="light"] .page__footer {
+  background: #f5f5f5 !important;
+  color: #444444 !important;
+}
+
+html[data-site-theme="light"] .page__footer a {
+  color: #4169e1 !important;
+}
+
+
+/* =========================================================
+   HORIZONTAL LINES
+   ========================================================= */
+
+html[data-site-theme="light"] hr {
+  border-color: rgba(0, 0, 0, 0.14) !important;
+}
+
+</style>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const searchButton = document.querySelector(".search__toggle");
+
+  if (!searchButton) return;
+
+  /* Prevent duplicate buttons */
+  if (document.querySelector(".theme__toggle")) return;
+
+
+  const themeButton = document.createElement("button");
+
+  themeButton.type = "button";
+  themeButton.className = "theme__toggle";
+
+
+  /* Clean SVG icons — no emoji */
+
+  const moonIcon = `
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3
+               7 7 0 0 0 21 12.79z">
+      </path>
+    </svg>
+  `;
+
+
+  const sunIcon = `
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true">
+
+      <circle cx="12" cy="12" r="4"></circle>
+
+      <line x1="12" y1="2" x2="12" y2="4"></line>
+      <line x1="12" y1="20" x2="12" y2="22"></line>
+
+      <line x1="4.93" y1="4.93"
+            x2="6.34" y2="6.34"></line>
+
+      <line x1="17.66" y1="17.66"
+            x2="19.07" y2="19.07"></line>
+
+      <line x1="2" y1="12"
+            x2="4" y2="12"></line>
+
+      <line x1="20" y1="12"
+            x2="22" y2="12"></line>
+
+      <line x1="4.93" y1="19.07"
+            x2="6.34" y2="17.66"></line>
+
+      <line x1="17.66" y1="6.34"
+            x2="19.07" y2="4.93"></line>
+
+    </svg>
+  `;
+
+
+  function getTheme() {
+    return document.documentElement.getAttribute("data-site-theme") || "dark";
+  }
+
+
+  function updateThemeButton() {
+
+    const theme = getTheme();
+
+    /*
+       You requested:
+       Dark theme  = moon
+       Light theme = sun
+    */
+
+    if (theme === "light") {
+
+      themeButton.innerHTML = sunIcon;
+
+      themeButton.setAttribute(
+        "aria-label",
+        "Light theme. Switch to dark theme."
+      );
+
+      themeButton.title = "Light theme";
+
+    } else {
+
+      themeButton.innerHTML = moonIcon;
+
+      themeButton.setAttribute(
+        "aria-label",
+        "Dark theme. Switch to light theme."
+      );
+
+      themeButton.title = "Dark theme";
+    }
+  }
+
+
+  themeButton.addEventListener("click", function () {
+
+    const currentTheme = getTheme();
+
+    const newTheme =
+      currentTheme === "dark"
+        ? "light"
+        : "dark";
+
+    document.documentElement.setAttribute(
+      "data-site-theme",
+      newTheme
+    );
+
+    localStorage.setItem(
+      "prem-theme",
+      newTheme
+    );
+
+    updateThemeButton();
+  });
+
+
+  /*
+     Put the theme button immediately
+     BEFORE the search icon.
+  */
+
+  searchButton.parentNode.insertBefore(
+    themeButton,
+    searchButton
+  );
+
+
+  updateThemeButton();
+
+});
+</script>
