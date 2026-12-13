@@ -658,3 +658,55 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
+
+/* =========================================================
+   FIX PAGE + POST TITLES IN LIGHT MODE
+   ========================================================= */
+
+/* Normal page/post titles */
+html[data-site-theme="light"] .page__title,
+html[data-site-theme="light"] .page__title a,
+html[data-site-theme="light"] .archive__item-title,
+html[data-site-theme="light"] .archive__item-title a {
+  color: #222222 !important;
+}
+
+
+/* Titles inside Minimal Mistakes hero headers */
+html[data-site-theme="light"] .page__hero .page__title,
+html[data-site-theme="light"] .page__hero .page__title a,
+html[data-site-theme="light"] .page__hero--overlay .page__title,
+html[data-site-theme="light"] .page__hero--overlay .page__title a {
+  color: #222222 !important;
+  text-shadow: none !important;
+}
+
+
+/* Hero excerpt / subtitle */
+html[data-site-theme="light"] .page__hero .page__lead,
+html[data-site-theme="light"] .page__hero--overlay .page__lead {
+  color: #444444 !important;
+  text-shadow: none !important;
+}
+
+
+/* Page header container */
+html[data-site-theme="light"] .page__header,
+html[data-site-theme="light"] .page__hero,
+html[data-site-theme="light"] .page__hero--overlay {
+  color: #222222 !important;
+}
+
+
+/* If the title is inside an overlay with a dark background */
+html[data-site-theme="light"] .page__hero--overlay {
+  background-color: #f5f5f5 !important;
+  background-blend-mode: normal !important;
+}
+
+
+/* Archive/page headings */
+html[data-site-theme="light"] .archive__subtitle,
+html[data-site-theme="light"] .archive__item-excerpt {
+  color: #444444 !important;
+}
