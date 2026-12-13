@@ -153,7 +153,7 @@ Physics is one of the main subjects I explore on this site. These posts follow m
 
 <a class="physics-card" href="/post-standard-model/">
 <h3>The Standard Model</h3>
-<p>A model unifying three of the fundamental forces as well as a few particles, required for a unified field theory.</p>
+<p>The Standard Model is the theory that describes the known elementary particles and three of the four fundamental forces: electromagnetism, the weak force, and the strong force.</p>
 <span>Read article →</span>
 </a>
 
