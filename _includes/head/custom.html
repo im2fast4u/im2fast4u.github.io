@@ -1,3 +1,7 @@
+<!-- =======================================================
+     MATHJAX
+     ======================================================= -->
+
 <script>
   window.MathJax = {
     tex: {
@@ -10,170 +14,82 @@
   };
 </script>
 
-<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-<script id="MathJax-script" defer
-        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+<script
+  id="MathJax-script"
+  defer
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
 </script>
 
-
-
-<!--
-<script>
-  window.MathJax = {
-    tex: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [['$$', '$$'], ['\\[', '\\]']]
-    },
-    options: {
-      skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-    }
-  };
-</script>
-<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-<script id="MathJax-script" defer
-        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
-</script>
-<style>
-/* Keep hamburger visible */
-.greedy-nav .greedy-nav__toggle {
-  display: block !important;
-  visibility: visible !important;
-}
-/* Keep search visible and push controls to the right */
-.greedy-nav .search__toggle {
-  display: block !important;
-  margin-left: auto !important;
-}
-.greedy-nav .greedy-nav__toggle {
-  margin-left: 0 !important;
-}
-/* Put dropdown on the right */
-.greedy-nav .hidden-links {
-  right: 0;
-  left: auto;
-}
-/* Never show the desktop navigation */
-.greedy-nav .visible-links {
-  display: none !important;
-}
-</style>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  function forceHamburger() {
-    const visible = document.querySelector(".visible-links");
-    const hidden = document.querySelector(".hidden-links");
-    const button = document.querySelector(".greedy-nav__toggle");
-    if (!visible || !hidden || !button) return;
-    while (visible.firstElementChild) {
-      hidden.appendChild(visible.firstElementChild);
-    }
-    button.classList.remove("hidden");
-    button.style.display = "block";
-  }
-  forceHamburger();
-  // Run again after the theme finishes its own layout.
-  setTimeout(forceHamburger, 100);
-  setTimeout(forceHamburger, 500);
-  setTimeout(forceHamburger, 1000);
-  // Also handle window resizing.
-  window.addEventListener("resize", forceHamburger);
-});
-</script>
--->
-
-<script>
-  // Hide nav immediately to prevent flash
-  const style = document.createElement("style");
-  style.textContent = `.greedy-nav .visible-links > li { display: none !important; } .greedy-nav .visible-links > li:has(a[href="/shop/"]) { display: block !important; }`;
-  document.head.appendChild(style);
-</script>
-
-<style>
-/* Hide all pages except Shop before JS runs */
-.greedy-nav .visible-links > li {
-  display: none !important;
-}
-.greedy-nav .visible-links > li:has(a[href="/shop/"]) {
-  display: block !important;
-}
-/* Keep hamburger visible */
-.greedy-nav .greedy-nav__toggle {
-  display: block !important;
-  visibility: visible !important;
-  margin-left: 0 !important;
-}
-/* Keep search visible */
-.greedy-nav .search__toggle {
-  display: block !important;
-}
-/* Put dropdown on the right */
-.greedy-nav .hidden-links {
-  right: 0;
-  left: auto;
-}
-/* Push Shop to the right side */
-.greedy-nav .visible-links {
-  margin-left: auto;
-}
-</style>
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const visible = document.querySelector(".visible-links");
-  const hidden = document.querySelector(".hidden-links");
-  const button = document.querySelector(".greedy-nav__toggle");
-  if (!visible || !hidden || !button) return;
-  function isShop(item) {
-    const link = item.querySelector("a");
-    if (!link) return false;
-    const href = link.getAttribute("href") || "";
-    return href === "/shop/" || href === "/shop";
-  }
-  function sweep() {
-    Array.from(visible.children).forEach(item => {
-      if (!isShop(item)) {
-        hidden.appendChild(item);
-      }
-    });
-    Array.from(hidden.children).forEach(item => {
-      if (isShop(item)) {
-        visible.appendChild(item);
-      }
-    });
-    button.classList.remove("hidden");
-    button.style.display = "block";
-  }
-  sweep();
-  
-  let resizeTimeout;
-  window.addEventListener("resize", function () {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(sweep, 100);
-  });
-  
-  setInterval(sweep, 500);
-});
-</script>
-
-<link rel="icon" type="image/png" href="{{ '/assets/images/favicon.png' | relative_url }}">
-<link rel="apple-touch-icon" href="{{ '/assets/images/favicon.png' | relative_url }}">
 
 <!-- =======================================================
-     SITE-WIDE LIGHT / DARK THEME
+     FAVICON
+     ======================================================= -->
+
+<link
+  rel="icon"
+  type="image/png"
+  href="{{ '/assets/images/favicon.png' | relative_url }}">
+
+<link
+  rel="apple-touch-icon"
+  href="{{ '/assets/images/favicon.png' | relative_url }}">
+
+
+<!-- =======================================================
+     SET THEME BEFORE PAGE LOADS
      ======================================================= -->
 
 <script>
 (function () {
   const savedTheme = localStorage.getItem("prem-theme");
 
-  document.documentElement.setAttribute(
-    "data-site-theme",
-    savedTheme === "light" ? "light" : "dark"
-  );
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.setAttribute("data-site-theme", savedTheme);
+  } else {
+    document.documentElement.setAttribute("data-site-theme", "dark");
+  }
 })();
 </script>
 
+
+<!-- =======================================================
+     NAVIGATION + THEME STYLES
+     ======================================================= -->
+
 <style>
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+/* Keep desktop links hidden so navigation stays in hamburger */
+.greedy-nav .visible-links > li {
+  display: none !important;
+}
+
+/* Keep hamburger visible */
+.greedy-nav .greedy-nav__toggle {
+  display: block !important;
+  visibility: visible !important;
+  margin-left: 0 !important;
+}
+
+/* Keep search visible */
+.greedy-nav .search__toggle {
+  display: block !important;
+}
+
+/* Dropdown opens from right */
+.greedy-nav .hidden-links {
+  right: 0 !important;
+  left: auto !important;
+}
+
+/* Push controls to right */
+.greedy-nav .visible-links {
+  margin-left: auto !important;
+}
+
 
 /* =========================================================
    THEME BUTTON
@@ -186,7 +102,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   width: 44px;
   height: 44px;
+
   padding: 0;
+  margin: 0;
 
   border: 0;
   border-radius: 50%;
@@ -212,18 +130,20 @@ document.addEventListener("DOMContentLoaded", function () {
 }
 
 .theme__toggle svg {
+  display: block;
   width: 20px;
   height: 20px;
 }
 
 
 /* =========================================================
-   LIGHT MODE — WHOLE WEBSITE
+   LIGHT MODE — ENTIRE WEBSITE
    ========================================================= */
 
 html[data-site-theme="light"] {
   background: #ffffff !important;
   color: #292929 !important;
+  color-scheme: light;
 }
 
 html[data-site-theme="light"] body {
@@ -232,7 +152,7 @@ html[data-site-theme="light"] body {
 }
 
 
-/* Main Minimal Mistakes containers */
+/* Main containers */
 
 html[data-site-theme="light"] #main,
 html[data-site-theme="light"] .initial-content,
@@ -241,7 +161,6 @@ html[data-site-theme="light"] .page__inner-wrap,
 html[data-site-theme="light"] .page__content,
 html[data-site-theme="light"] .archive,
 html[data-site-theme="light"] .archive__item,
-html[data-site-theme="light"] .splash,
 html[data-site-theme="light"] .layout--single,
 html[data-site-theme="light"] .layout--splash,
 html[data-site-theme="light"] .layout--archive,
@@ -252,7 +171,7 @@ html[data-site-theme="light"] .sidebar {
 
 
 /* =========================================================
-   HEADINGS — INCLUDING POST TITLES
+   PAGE + POST TITLES
    ========================================================= */
 
 html[data-site-theme="light"] h1,
@@ -261,16 +180,48 @@ html[data-site-theme="light"] h3,
 html[data-site-theme="light"] h4,
 html[data-site-theme="light"] h5,
 html[data-site-theme="light"] h6,
-
 html[data-site-theme="light"] .page__title,
 html[data-site-theme="light"] .page__title a,
-
 html[data-site-theme="light"] .archive__item-title,
 html[data-site-theme="light"] .archive__item-title a,
-
+html[data-site-theme="light"] .archive__subtitle,
 html[data-site-theme="light"] .site-title,
 html[data-site-theme="light"] .site-title a {
   color: #222222 !important;
+  text-shadow: none !important;
+}
+
+
+/* Hero titles */
+
+html[data-site-theme="light"] .page__hero .page__title,
+html[data-site-theme="light"] .page__hero .page__title a,
+html[data-site-theme="light"] .page__hero--overlay .page__title,
+html[data-site-theme="light"] .page__hero--overlay .page__title a {
+  color: #222222 !important;
+  text-shadow: none !important;
+}
+
+
+/* Hero subtitles */
+
+html[data-site-theme="light"] .page__hero .page__lead,
+html[data-site-theme="light"] .page__hero--overlay .page__lead {
+  color: #444444 !important;
+  text-shadow: none !important;
+}
+
+
+/* =========================================================
+   BODY TEXT
+   ========================================================= */
+
+html[data-site-theme="light"] p,
+html[data-site-theme="light"] li,
+html[data-site-theme="light"] dt,
+html[data-site-theme="light"] dd,
+html[data-site-theme="light"] figcaption {
+  color: #333333;
 }
 
 
@@ -281,19 +232,6 @@ html[data-site-theme="light"] .page__date,
 html[data-site-theme="light"] .page__taxonomy,
 html[data-site-theme="light"] .archive__item-excerpt {
   color: #666666 !important;
-}
-
-
-/* =========================================================
-   NORMAL TEXT
-   ========================================================= */
-
-html[data-site-theme="light"] p,
-html[data-site-theme="light"] li,
-html[data-site-theme="light"] dt,
-html[data-site-theme="light"] dd,
-html[data-site-theme="light"] figcaption {
-  color: #333333;
 }
 
 
@@ -310,18 +248,8 @@ html[data-site-theme="light"] a:hover {
 }
 
 
-/* Do not recolor card text blue */
-
-html[data-site-theme="light"] .topic-card,
-html[data-site-theme="light"] .project-card,
-html[data-site-theme="light"] .physics-card,
-html[data-site-theme="light"] .article-card {
-  color: #292929 !important;
-}
-
-
 /* =========================================================
-   NAVIGATION
+   NAVIGATION — LIGHT MODE
    ========================================================= */
 
 html[data-site-theme="light"] .masthead,
@@ -346,7 +274,7 @@ html[data-site-theme="light"] .theme__toggle {
 }
 
 
-/* Dropdown navigation */
+/* Dropdown */
 
 html[data-site-theme="light"] .greedy-nav .hidden-links {
   background: #ffffff !important;
@@ -360,11 +288,12 @@ html[data-site-theme="light"] .greedy-nav .hidden-links a {
 
 html[data-site-theme="light"] .greedy-nav .hidden-links a:hover {
   background: #f4f5f7 !important;
+  color: #4169e1 !important;
 }
 
 
 /* =========================================================
-   YOUR CARDS
+   CUSTOM CARDS
    ========================================================= */
 
 html[data-site-theme="light"] .topic-card,
@@ -376,7 +305,6 @@ html[data-site-theme="light"] .timeline-card,
 html[data-site-theme="light"] .featured-card {
   background: #ffffff !important;
   color: #292929 !important;
-
   border-color: rgba(0, 0, 0, 0.14) !important;
 }
 
@@ -389,9 +317,18 @@ html[data-site-theme="light"] .timeline-card h2 {
   color: #222222 !important;
 }
 
+html[data-site-theme="light"] .topic-card p,
+html[data-site-theme="light"] .learning-card p,
+html[data-site-theme="light"] .project-card p,
+html[data-site-theme="light"] .physics-card p,
+html[data-site-theme="light"] .article-card p,
+html[data-site-theme="light"] .timeline-card p {
+  color: #444444 !important;
+}
+
 
 /* =========================================================
-   SEARCH OVERLAY
+   SEARCH
    ========================================================= */
 
 html[data-site-theme="light"] .search-content,
@@ -400,15 +337,11 @@ html[data-site-theme="light"] .search-content__inner-wrap {
   color: #292929 !important;
 }
 
-html[data-site-theme="light"] .search-content input {
+html[data-site-theme="light"] .search-content input,
+html[data-site-theme="light"] .search-input {
   background: #ffffff !important;
   color: #292929 !important;
-
   border-color: #cccccc !important;
-}
-
-html[data-site-theme="light"] .search-content .search-input {
-  color: #292929 !important;
 }
 
 
@@ -432,7 +365,7 @@ html[data-site-theme="light"] .toc a:hover {
 
 
 /* =========================================================
-   AUTHOR / SIDEBAR
+   SIDEBAR / AUTHOR
    ========================================================= */
 
 html[data-site-theme="light"] .author__name,
@@ -487,16 +420,6 @@ html[data-site-theme="light"] th {
 
 
 /* =========================================================
-   PAGINATION / BUTTONS
-   ========================================================= */
-
-html[data-site-theme="light"] .pagination,
-html[data-site-theme="light"] .pagination--pager {
-  color: #333333 !important;
-}
-
-
-/* =========================================================
    FOOTER
    ========================================================= */
 
@@ -512,27 +435,51 @@ html[data-site-theme="light"] .page__footer li {
 
 
 /* =========================================================
-   LINES
+   HORIZONTAL LINES
    ========================================================= */
 
 html[data-site-theme="light"] hr {
   border-color: rgba(0, 0, 0, 0.14) !important;
 }
 
-
-/* =========================================================
-   DARK MODE — ENSURE POST TITLE STAYS VISIBLE
-   ========================================================= */
-
-html[data-site-theme="dark"] .page__title,
-html[data-site-theme="dark"] .page__title a,
-html[data-site-theme="dark"] .archive__item-title,
-html[data-site-theme="dark"] .archive__item-title a {
-  color: inherit !important;
-}
-
 </style>
 
+
+<!-- =======================================================
+     NAVIGATION SCRIPT
+     ======================================================= -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const visible = document.querySelector(".visible-links");
+  const hidden = document.querySelector(".hidden-links");
+  const hamburger = document.querySelector(".greedy-nav__toggle");
+
+  function forceHamburger() {
+    if (!visible || !hidden || !hamburger) return;
+
+    while (visible.firstElementChild) {
+      hidden.appendChild(visible.firstElementChild);
+    }
+
+    hamburger.classList.remove("hidden");
+    hamburger.style.display = "block";
+  }
+
+  forceHamburger();
+
+  setTimeout(forceHamburger, 100);
+  setTimeout(forceHamburger, 500);
+
+  window.addEventListener("resize", forceHamburger);
+});
+</script>
+
+
+<!-- =======================================================
+     LIGHT / DARK BUTTON SCRIPT
+     ======================================================= -->
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -551,27 +498,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   const moonIcon = `
-    <svg viewBox="0 0 24 24"
-         fill="none"
-         stroke="currentColor"
-         stroke-width="2"
-         stroke-linecap="round"
-         stroke-linejoin="round"
-         aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true">
+
       <path d="M21 12.79A9 9 0 1 1 11.21 3
-               7 7 0 0 0 21 12.79z"></path>
+               7 7 0 0 0 21 12.79z">
+      </path>
+
     </svg>
   `;
 
 
   const sunIcon = `
-    <svg viewBox="0 0 24 24"
-         fill="none"
-         stroke="currentColor"
-         stroke-width="2"
-         stroke-linecap="round"
-         stroke-linejoin="round"
-         aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true">
 
       <circle cx="12" cy="12" r="4"></circle>
 
@@ -600,25 +552,28 @@ document.addEventListener("DOMContentLoaded", function () {
   `;
 
 
-  function currentTheme() {
+  function getTheme() {
     return document.documentElement.getAttribute("data-site-theme") || "dark";
   }
 
 
   function updateButton() {
 
-    const theme = currentTheme();
+    if (getTheme() === "light") {
 
-    if (theme === "light") {
       button.innerHTML = sunIcon;
       button.title = "Light theme";
+
       button.setAttribute(
         "aria-label",
         "Light theme. Switch to dark theme."
       );
+
     } else {
+
       button.innerHTML = moonIcon;
       button.title = "Dark theme";
+
       button.setAttribute(
         "aria-label",
         "Dark theme. Switch to light theme."
@@ -629,19 +584,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
   button.addEventListener("click", function () {
 
-    const nextTheme =
-      currentTheme() === "dark"
+    const newTheme =
+      getTheme() === "dark"
         ? "light"
         : "dark";
 
     document.documentElement.setAttribute(
       "data-site-theme",
-      nextTheme
+      newTheme
     );
 
     localStorage.setItem(
       "prem-theme",
-      nextTheme
+      newTheme
     );
 
     updateButton();
@@ -658,55 +613,3 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
-
-/* =========================================================
-   FIX PAGE + POST TITLES IN LIGHT MODE
-   ========================================================= */
-
-/* Normal page/post titles */
-html[data-site-theme="light"] .page__title,
-html[data-site-theme="light"] .page__title a,
-html[data-site-theme="light"] .archive__item-title,
-html[data-site-theme="light"] .archive__item-title a {
-  color: #222222 !important;
-}
-
-
-/* Titles inside Minimal Mistakes hero headers */
-html[data-site-theme="light"] .page__hero .page__title,
-html[data-site-theme="light"] .page__hero .page__title a,
-html[data-site-theme="light"] .page__hero--overlay .page__title,
-html[data-site-theme="light"] .page__hero--overlay .page__title a {
-  color: #222222 !important;
-  text-shadow: none !important;
-}
-
-
-/* Hero excerpt / subtitle */
-html[data-site-theme="light"] .page__hero .page__lead,
-html[data-site-theme="light"] .page__hero--overlay .page__lead {
-  color: #444444 !important;
-  text-shadow: none !important;
-}
-
-
-/* Page header container */
-html[data-site-theme="light"] .page__header,
-html[data-site-theme="light"] .page__hero,
-html[data-site-theme="light"] .page__hero--overlay {
-  color: #222222 !important;
-}
-
-
-/* If the title is inside an overlay with a dark background */
-html[data-site-theme="light"] .page__hero--overlay {
-  background-color: #f5f5f5 !important;
-  background-blend-mode: normal !important;
-}
-
-
-/* Archive/page headings */
-html[data-site-theme="light"] .archive__subtitle,
-html[data-site-theme="light"] .archive__item-excerpt {
-  color: #444444 !important;
-}
