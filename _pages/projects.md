@@ -16,7 +16,7 @@ author_profile: false
 </div>
 
 <div class="project-card">
-<h2>Secrets of the Multiverse</h2>
+<h2>🎬 Secrets of the Multiverse</h2>
 <p>Secrets of the Multiverse is a cinematic science video I created in Canva exploring ideas about parallel universes and the multiverse. I combined visual storytelling, AI narration, motion graphics, and music to explain complex theories in an engaging and accessible way.</p>
 <a class="project-button" href="https://www.youtube.com/watch?v=mEWkZwgbehI&t=2s" target="_blank" rel="noopener noreferrer">Watch Video →</a>
 </div>
