@@ -12,7 +12,7 @@ author_profile: false
 <div class="project-card">
 <h2>⚛️ Quantum Electrodynamics</h2>
 <p>Quantum electrodynamics, or QED, is the quantum theory describing how light and matter interact. I created this presentation while learning about photons, charged particles, electromagnetic interactions, and some of the ideas behind modern quantum physics.</p>
-<a class="project-button" href="https://www.canva.com/design/DAHEY8HKltw/Z41o70-AAXUgHwI8U9jIvA/view" target="_blank" rel="noopener noreferrer">View Presentation →</a>
+<a class="project-button" href="https://www.canva.com/design/DAHEY8HKltw/Z41o70-AAXUgHwI8U9jIvA/view" target="_blank" rel="noopener noreferrer">Presentation →</a>
 </div>
 
 <div class="project-card">
