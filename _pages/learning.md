@@ -2,17 +2,19 @@
 title: "Learning"
 permalink: /learning/
 layout: single
+classes: wide
 author_profile: false
 ---
 
 <style>
 .prem-learning-intro {
   margin-bottom: 2rem;
+  max-width: 850px;
 }
 
 .prem-learning-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
   width: 100%;
   margin-top: 2rem;
@@ -44,7 +46,8 @@ author_profile: false
 
 .prem-learning-card h2 {
   margin: 0 0 1rem 0;
-  font-size: 1.45rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
 }
 
 .prem-learning-card p {
@@ -57,7 +60,7 @@ author_profile: false
   display: inline-block;
   align-self: flex-start;
 
-  padding: 0.65rem 1rem;
+  padding: 0.7rem 1rem;
 
   border: 1px solid #ff006e;
   border-radius: 10px;
@@ -117,7 +120,6 @@ Explore what I am learning about physics, from fundamental concepts to more adva
 
 </div>
 
-
 <div class="prem-learning-card">
 
 <h2>Math</h2>
@@ -129,7 +131,6 @@ Explore the mathematical concepts I am studying, including topics that help me u
 <a class="prem-learning-button" href="/math/">Explore Math →</a>
 
 </div>
-
 
 <div class="prem-learning-card">
 
