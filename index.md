@@ -18,7 +18,7 @@ I'm a student exploring physics, mathematics, computer science, and the ideas th
 </div>
 </div>
 
-<h2>Explore My Website</h2>
+<h2 style="text-align: center;">Explore My Website</h2>
 
 <div class="topic-grid">
 
@@ -59,59 +59,3 @@ I'm a student exploring physics, mathematics, computer science, and the ideas th
 </a>
 
 </div>
-
-<hr>
-
-<h2>Currently Learning</h2>
-
-<p class="section-intro">
-A few of the topics I'm focused on right now.
-</p>
-
-<div class="learning-grid">
-
-<div class="learning-card">
-<div class="learning-icon">⚛️</div>
-<div class="learning-info">
-<h3>Physics</h3>
-<p>Quantum Mechanics</p>
-</div>
-</div>
-
-<div class="learning-card">
-<div class="learning-icon">∫</div>
-<div class="learning-info">
-<h3>Mathematics</h3>
-<p>Calculus</p>
-</div>
-</div>
-
-<div class="learning-card">
-<div class="learning-icon">💻</div>
-<div class="learning-info">
-<h3>Computer Science</h3>
-<p>AI Algorithms &amp; Projects</p>
-</div>
-</div>
-
-<div class="learning-card">
-<div class="learning-icon">📚</div>
-<div class="learning-info">
-<h3>Reading</h3>
-<p><em>Sapiens: A Brief History of Humankind</em></p>
-</div>
-</div>
-
-</div>
-
-<hr>
-
-<h2>Why I Built This Site</h2>
-
-<p>
-I like learning how things work. From understanding the laws of physics to exploring mathematics and building software, I use this website to document what I'm learning, share my projects, and explain interesting ideas in my own words.
-</p>
-
-<p>
-<a href="/about/">Learn more about me →</a>
-</p>
