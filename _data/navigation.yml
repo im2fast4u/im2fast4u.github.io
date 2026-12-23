@@ -3,10 +3,13 @@ main:
     url: /
 
   - title: "Learning"
-    url: /Learning/
+    url: /learning/
 
   - title: "Projects"
     url: /projects/
+
+  - title: "Achievements"
+    url: /achievements/
 
   - title: "Books"
     url: /books/
