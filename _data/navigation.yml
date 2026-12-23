@@ -2,14 +2,8 @@ main:
   - title: "Home"
     url: /
 
-  - title: "Physics"
-    url: /physics/
-
-  - title: "Math"
-    url: /math/
-
-  - title: "Computer Science"
-    url: /computer-science/
+  - title: "Learning"
+    url: /Learning/
 
   - title: "Projects"
     url: /projects/
