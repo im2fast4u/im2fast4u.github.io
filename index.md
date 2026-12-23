@@ -18,32 +18,44 @@ I'm a student exploring physics, mathematics, computer science, and the ideas th
 </div>
 </div>
 
-<h2>Things I'm Exploring</h2>
+<h2>Explore My Website</h2>
 
 <div class="topic-grid">
 
-<a href="/physics/" class="topic-card">
-<span class="topic-icon">⚛️</span>
-<h2>Physics</h2>
-<p>Quantum mechanics, relativity, gravity, energy, and the laws of nature.</p>
-</a>
-
-<a href="/math/" class="topic-card">
-<span class="topic-icon">∫</span>
-<h2>Mathematics</h2>
-<p>Calculus, infinity, equations, and mathematical ideas that describe our universe.</p>
-</a>
-
-<a href="/computer-science/" class="topic-card">
-<span class="topic-icon">💻</span>
-<h2>Computer Science</h2>
-<p>Algorithms, programming, computational thinking, and things I've built.</p>
+<a href="/learning/" class="topic-card">
+<span class="topic-icon">🎓</span>
+<h2>Learning</h2>
+<p>Explore my interests in physics, mathematics, and computer science.</p>
 </a>
 
 <a href="/projects/" class="topic-card">
 <span class="topic-icon">🚀</span>
 <h2>Projects</h2>
-<p>Programs, presentations, experiments, and ideas I'm working on.</p>
+<p>Programs, presentations, videos, experiments, and ideas I'm working on.</p>
+</a>
+
+<a href="/achievements/" class="topic-card">
+<span class="topic-icon">🏆</span>
+<h2>Achievements</h2>
+<p>My awards, certifications, accomplishments, and personal milestones.</p>
+</a>
+
+<a href="/books/" class="topic-card">
+<span class="topic-icon">📚</span>
+<h2>Books</h2>
+<p>Books I've read, books I'm currently reading, and ideas I've discovered through reading.</p>
+</a>
+
+<a href="/about/" class="topic-card">
+<span class="topic-icon">👤</span>
+<h2>About Me</h2>
+<p>Learn more about who I am, my interests, and what inspires me.</p>
+</a>
+
+<a href="/timeline/" class="topic-card">
+<span class="topic-icon">📅</span>
+<h2>Timeline</h2>
+<p>Follow the development and evolution of my personal website.</p>
 </a>
 
 </div>
