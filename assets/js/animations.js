@@ -303,3 +303,83 @@
   }
 
 })();
+
+/* ==========================================
+   CINEMATIC PAGE ENTRANCE ENGINE
+   ========================================== */
+
+(function () {
+
+  "use strict";
+
+  function animatePageEntrance() {
+
+    const root = document.documentElement;
+
+    // Respect accessibility preferences.
+
+    if (
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+    ) {
+      return;
+    }
+
+    // Preserve the cinematic homepage intro.
+
+    if (
+      root.classList.contains("prem-entrance-active") ||
+      document.body.classList.contains("prem-home-reveal")
+    ) {
+      return;
+    }
+
+    // Find the main page content.
+
+    const mainContent =
+      document.querySelector("#main") ||
+      document.querySelector(".page__content") ||
+      document.querySelector(".initial-content");
+
+    if (!mainContent) return;
+
+    // Start the page entrance animation.
+
+    mainContent.classList.add("prem-page-enter");
+
+    // Remove the class after the animation finishes.
+
+    mainContent.addEventListener(
+      "animationend",
+      function (event) {
+
+        if (
+          event.target === mainContent &&
+          event.animationName === "premPageFocus"
+        ) {
+          mainContent.classList.remove("prem-page-enter");
+        }
+
+      }
+    );
+
+  }
+
+  // Run whenever a new page loads.
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      animatePageEntrance,
+      { once: true }
+    );
+
+  } else {
+
+    animatePageEntrance();
+
+  }
+
+})();
