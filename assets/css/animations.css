@@ -43,8 +43,7 @@
 
 #prem-page-curtain .prem-curtain-logo {
   font-family: inherit;
-  font-size: clamp(42px, 8vw, 76px);
-  font-weight: 300;
+  font-size: clamp(32px, 7vw, 76px);  font-weight: 300;
   letter-spacing: 6px;
   line-height: 1;
 
@@ -177,7 +176,7 @@ html.prem-animations-ready .page__footer {
   }
 
   #prem-page-curtain .prem-curtain-logo {
-    font-size: 48px;
+    font-size: 36px;
     letter-spacing: 4px;
   }
 
