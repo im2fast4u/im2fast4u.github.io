@@ -116,7 +116,7 @@ I enjoy learning about science, mathematics, and technology. Explore the subject
 Explore what I am learning about physics, from fundamental concepts to more advanced ideas about how the universe works.
 </p>
 
-<a class="prem-learning-button" href="/physics/">Explore Physics →</a>
+<a class="prem-learning-button" href="/physics/">Physics →</a>
 
 </div>
 
@@ -128,7 +128,7 @@ Explore what I am learning about physics, from fundamental concepts to more adva
 Explore the mathematical concepts I am studying, including topics that help me understand science and solve problems.
 </p>
 
-<a class="prem-learning-button" href="/math/">Explore Math →</a>
+<a class="prem-learning-button" href="/math/">Math →</a>
 
 </div>
 
@@ -140,7 +140,7 @@ Explore the mathematical concepts I am studying, including topics that help me u
 Explore my work in programming, technology, software development, and the computer science concepts I am learning.
 </p>
 
-<a class="prem-learning-button" href="/computer-science/">Explore Computer Science →</a>
+<a class="prem-learning-button" href="/computer-science/">Computer Science →</a>
 
 </div>
 
