@@ -1,5 +1,6 @@
 /* ==========================================
    PREM MEHTA — CURSOR SPOTLIGHT
+   Version 2.0 — Enhanced Contrast
    ========================================== */
 
 (function () {
@@ -7,9 +8,6 @@
   "use strict";
 
   function initializeCursorSpotlight() {
-
-    // Disable on touchscreen devices and
-    // for users who prefer reduced motion.
 
     if (
       !window.matchMedia(
@@ -47,8 +45,8 @@
 
         background: radial-gradient(
           circle,
-          rgba(255, 0, 110, 0.16) 0%,
-          rgba(255, 0, 110, 0.07) 35%,
+          rgba(255, 0, 110, 0.28) 0%,
+          rgba(255, 0, 110, 0.13) 35%,
           transparent 70%
         );
 
@@ -66,13 +64,15 @@
 
       }
 
+      /* Enhanced light theme contrast */
+
       html[data-site-theme="light"]
       #prem-cursor-spotlight {
 
         background: radial-gradient(
           circle,
-          rgba(255, 0, 110, 0.10) 0%,
-          rgba(255, 0, 110, 0.04) 35%,
+          rgba(192, 0, 85, 0.35) 0%,
+          rgba(192, 0, 85, 0.16) 35%,
           transparent 70%
         );
 
