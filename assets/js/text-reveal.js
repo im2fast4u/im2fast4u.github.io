@@ -1,5 +1,6 @@
 /* ==========================================
    PREM MEHTA — ANIMATED TEXT REVEALS
+   Version 2.0 — Curtain Synchronization
    ========================================== */
 
 (function () {
@@ -7,6 +8,8 @@
   "use strict";
 
   function initializeTextReveal() {
+
+    const root = document.documentElement;
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -25,6 +28,7 @@
     const WORD_DELAY = 90;
     const MAX_DELAY = 630;
     const ANIMATION_DURATION = 800;
+    const CURTAIN_BUFFER = 100;
 
     /* STYLING */
 
@@ -35,7 +39,6 @@
     style.textContent = `
 
       .prem-text-word {
-
         display: inline-block;
         overflow: hidden;
         vertical-align: bottom;
@@ -43,15 +46,12 @@
       }
 
       .prem-text-word-inner {
-
         display: inline-block;
-
         transform: translateY(110%);
         opacity: 0;
       }
 
-      .prem-text-visible
-      .prem-text-word-inner {
+      .prem-text-visible .prem-text-word-inner {
 
         animation: premTextRise
           ${ANIMATION_DURATION}ms
@@ -75,7 +75,7 @@
         }
       }
 
-      .prem-text-heading:focus-within
+      .prem-text-visible:focus-within
       .prem-text-word-inner {
 
         transform: none;
@@ -98,7 +98,7 @@
 
     document.head.appendChild(style);
 
-    /* SELECT MAJOR HEADINGS */
+    /* SELECT HEADINGS */
 
     const selectors = [
 
@@ -125,15 +125,11 @@
         heading.classList.contains("prem-text-heading")
       ) return;
 
-      /* Preserve links, equations and complex markup */
-
       if (heading.children.length > 0) return;
 
       const originalText = heading.textContent;
 
       if (!originalText.trim()) return;
-
-      /* Avoid modifying mathematical notation */
 
       if (
         originalText.includes("$") ||
@@ -178,11 +174,9 @@
             wordIndex * WORD_DELAY,
             MAX_DELAY
           ) + "ms"
-
         );
 
         outer.appendChild(inner);
-
         fragment.appendChild(outer);
 
         wordIndex++;
@@ -205,12 +199,6 @@
 
           if (!entry.isIntersecting) return;
 
-          if (
-            document.documentElement.classList.contains(
-              "prem-entrance-active"
-            )
-          ) return;
-
           entry.target.classList.add(
             "prem-text-visible"
           );
@@ -224,66 +212,140 @@
       }
     );
 
+    let started = false;
+
     function observeHeadings() {
+
+      if (started) return;
+
+      started = true;
 
       preparedHeadings.forEach(function (heading) {
 
         if (
-          !heading.classList.contains(
-            "prem-text-visible"
-          )
+          !heading.classList.contains("prem-text-visible")
         ) {
-
-          observer.unobserve(heading);
 
           observer.observe(heading);
         }
       });
     }
 
-    /* WAIT FOR INITIAL ENTRANCE SCREEN */
+    /* CHECK WHETHER THE CURTAIN IS STILL VISIBLE */
 
-    if (
-      document.documentElement.classList.contains(
-        "prem-entrance-active"
-      )
-    ) {
+    function curtainIsVisible() {
 
-      const entranceObserver = new MutationObserver(
-
-        function () {
-
-          if (
-            !document.documentElement.classList.contains(
-              "prem-entrance-active"
-            )
-          ) {
-
-            entranceObserver.disconnect();
-
-            observeHeadings();
-          }
-        }
+      const curtain = document.getElementById(
+        "prem-page-curtain"
       );
 
-      entranceObserver.observe(
+      if (!curtain) return false;
 
-        document.documentElement,
+      const styles = window.getComputedStyle(curtain);
 
-        {
-          attributes: true,
-          attributeFilter: ["class"]
-        }
+      if (
+        styles.display === "none" ||
+        styles.visibility === "hidden" ||
+        Number(styles.opacity) === 0
+      ) {
+
+        return false;
+      }
+
+      const rect = curtain.getBoundingClientRect();
+
+      return (
+        rect.bottom > 1 &&
+        rect.top < window.innerHeight - 1 &&
+        rect.right > 0 &&
+        rect.left < window.innerWidth
       );
-
-    } else {
-
-      observeHeadings();
     }
+
+    /* WAIT FOR ALL ENTRANCE ANIMATIONS */
+
+    function waitForEntrance() {
+
+      if (started) return;
+
+      if (reducedMotion.matches) {
+
+        revealAll();
+        return;
+      }
+
+      if (
+        root.classList.contains("prem-entrance-active")
+      ) {
+
+        requestAnimationFrame(waitForEntrance);
+        return;
+      }
+
+      if (curtainIsVisible()) {
+
+        requestAnimationFrame(waitForEntrance);
+        return;
+      }
+
+      /* ALSO SUPPORT THE ORIGINAL PAGE ENTRANCE */
+
+      const pageEntrance = document.querySelector(
+        ".prem-page-enter"
+      );
+
+      if (
+        pageEntrance &&
+        typeof pageEntrance.getAnimations === "function"
+      ) {
+
+        const activeAnimations =
+          pageEntrance.getAnimations().some(
+
+            function (animation) {
+
+              return animation.playState === "running";
+            }
+          );
+
+        if (activeAnimations) {
+
+          requestAnimationFrame(waitForEntrance);
+          return;
+        }
+      }
+
+      /* START ONLY AFTER THE CURTAIN HAS OPENED */
+
+      setTimeout(function () {
+
+        if (
+          curtainIsVisible() ||
+          root.classList.contains("prem-entrance-active")
+        ) {
+
+          requestAnimationFrame(waitForEntrance);
+          return;
+        }
+
+        observeHeadings();
+
+      }, CURTAIN_BUFFER);
+    }
+
+    /* ALLOW THE CURTAIN ENGINE TO INITIALIZE */
+
+    requestAnimationFrame(function () {
+
+      requestAnimationFrame(waitForEntrance);
+
+    });
 
     /* ACCESSIBILITY */
 
     function revealAll() {
+
+      started = true;
 
       preparedHeadings.forEach(function (heading) {
 
@@ -320,7 +382,6 @@
       "DOMContentLoaded",
       initializeTextReveal,
       { once: true }
-
     );
 
   } else {
