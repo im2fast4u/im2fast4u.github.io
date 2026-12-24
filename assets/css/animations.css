@@ -1,0 +1,115 @@
+/* ==========================================
+   PREM MEHTA — GLOBAL WEBSITE ANIMATIONS
+   Version 1.0
+   ========================================== */
+
+/* Animation settings */
+
+:root {
+  --prem-animation-duration: 0.8s;
+  --prem-animation-distance: 30px;
+  --prem-animation-easing: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================
+   SCROLL-TRIGGERED REVEAL
+   ========================================== */
+
+.prem-reveal {
+  transition:
+    opacity var(--prem-animation-duration)
+      var(--prem-animation-easing),
+    translate var(--prem-animation-duration)
+      var(--prem-animation-easing);
+
+  transition-delay: var(--prem-delay, 0ms);
+}
+
+.prem-reveal.prem-pending {
+  opacity: 0;
+  translate: 0 var(--prem-animation-distance);
+}
+
+.prem-reveal.prem-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Keep keyboard-focused content visible */
+
+.prem-reveal:focus-within {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 0ms;
+}
+
+/* ==========================================
+   SMOOTH THEME TRANSITIONS
+   ========================================== */
+
+html.prem-animations-ready body,
+html.prem-animations-ready .masthead,
+html.prem-animations-ready .greedy-nav,
+html.prem-animations-ready .page__footer {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* ==========================================
+   ENHANCED CARD HOVER EFFECTS
+   ========================================== */
+
+@media (hover: hover) {
+
+  .topic-card:hover,
+  .prem-learning-card:hover,
+  .project-card:hover,
+  .achievement-card:hover,
+  .physics-card:hover,
+  .article-card:hover,
+  .prem-about-card:hover,
+  .timeline-card:hover,
+  .book-card:hover {
+    box-shadow: 0 8px 28px rgba(255, 0, 110, 0.15);
+  }
+
+}
+
+/* ==========================================
+   MOBILE OPTIMIZATION
+   ========================================== */
+
+@media (max-width: 600px) {
+
+  :root {
+    --prem-animation-distance: 18px;
+    --prem-animation-duration: 0.65s;
+  }
+
+}
+
+/* ==========================================
+   ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .prem-reveal,
+  .prem-reveal.prem-pending,
+  .prem-reveal.prem-visible {
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  html.prem-animations-ready body,
+  html.prem-animations-ready .masthead,
+  html.prem-animations-ready .greedy-nav,
+  html.prem-animations-ready .page__footer {
+    transition: none !important;
+  }
+
+}
