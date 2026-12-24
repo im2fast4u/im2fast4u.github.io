@@ -37,11 +37,11 @@
 
     curtain.setAttribute("aria-hidden", "true");
 
-    curtain.innerHTML = `
-      <div class="prem-curtain-logo">
-        PM<span class="prem-curtain-accent">.</span>
-      </div>
-    `;
+   curtain.innerHTML = `
+     <div class="prem-curtain-logo">
+       Prem Mehta
+     </div>
+   `;
 
     document.body.appendChild(curtain);
 
