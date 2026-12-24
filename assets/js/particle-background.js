@@ -441,3 +441,32 @@
           ctx.clearRect(0, 0, width, height);
 
         } else {
+          start();
+        }
+      }
+    );
+
+    window.addEventListener(
+      "resize",
+      resize,
+      { passive: true }
+    );
+
+    start();
+
+  }
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      initializeParticles,
+      { once: true }
+    );
+
+  } else {
+
+    initializeParticles();
+  }
+
+})();
