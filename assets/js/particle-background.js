@@ -470,3 +470,32 @@
   }
 
 })();
+
+/* ENHANCED CONSTELLATION VISIBILITY */
+
+(function () {
+
+  const style = document.createElement("style");
+
+  style.textContent = `
+
+    #prem-particle-canvas {
+
+      opacity: 1 !important;
+
+      filter: brightness(1.4);
+
+    }
+
+    html[data-site-theme="light"]
+    #prem-particle-canvas {
+
+      filter: contrast(1.3);
+
+    }
+
+  `;
+
+  document.head.appendChild(style);
+
+})();
